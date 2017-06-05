@@ -1,9 +1,16 @@
-Meta programming consists of defining a meta model which is later used in GUI programming, and it provides a way of extending the Scenario Editor trigger functionality to suite a specfic game or scenario. This is done by creating meta model files that define custom action and function types. 
+Trigger functionalities can be extended with Meta programming. It is possible to write custom event, function, and action types. It is also possible to create custom data types as composites of existing types.
+
+- [Events](#events)
+- [Functions](#functions)
+- [Actions](#actions)
+- [Data types](#data-types)
 
 A metal model file has the following format:
 
 ```lua
     return {
+        dataTypes = ..., -- table (or Lua function that returns a table) consisting of action types
+        events = ..., -- table (or Lua function that returns a table) consisting of action types
         actions = ..., -- table (or Lua function that returns a table) consisting of action types
         functions = ..., -- table (or Lua function that returns a table) consisting of function types
     }
@@ -12,6 +19,18 @@ A metal model file has the following format:
 [//]: # (Explain the difference, give a reference to the function type definition.)
 
 NOTE: There's a difference between a *Lua* function and a function type in the *meta model*. The *function type* represents a component in the meta model and is defined with a table.
+
+## Events
+
+Example of event programming:
+
+```lua
+    {
+        humanName = "Unit enters area",
+        name = "UNIT_ENTER_AREA",
+        param = { "unit", "area" },
+    },
+```
 
 ## Actions
 
