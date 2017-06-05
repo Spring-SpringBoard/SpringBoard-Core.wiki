@@ -1,11 +1,11 @@
-Trigger functionalities can be extended with Meta programming. It is possible to write custom event, function, and action types. It is also possible to create custom data types as composites of existing types.
+Trigger functionalities can be extended with Meta programming. It is possible to customize the following:
 
 - [Events](#events)
 - [Functions](#functions)
 - [Actions](#actions)
 - [Data types](#data-types)
 
-A metal model file has the following format:
+Meta-model file format:
 
 ```lua
     return {
@@ -16,11 +16,16 @@ A metal model file has the following format:
     }
 ```
 
-[//]: # (Explain the difference, give a reference to the function type definition.)
-
-NOTE: There's a difference between a *Lua* function and a function type in the *meta model*. The *function type* represents a component in the meta model and is defined with a table.
-
 ## Events
+
+Events invoke triggers, and are caused by various Spring callins.
+
+They have the following fields:
+- **humanName** (mandatory). Human readable name for display in the UI.
+- **name** (mandatory). Unique identifier that is used to produce readable models.
+- **param** (optional). Additional, event data sources that are available to the entire trigger.
+- **tags** (optional). List of human-readable tags used for grouping in the UI.
+
 
 Example of event programming:
 
@@ -73,9 +78,17 @@ As one might guess, this action would take the specified *unit* as *input* and p
 
 ## Functions
 
-The real power of the meta programming comes with the introduction of function types. Function types produce an output (result of the function), which often depends on the input. 
+The real power of the meta programming comes with the introduction of function types. Function types produce an output (result of the function), which often depends on the input.
 
-NOTE: Function types should not have a side effect (they shouldn't cause any changes to the game state), but they don't have to be pure (they don't need to produce the same output for the same input).
+[//]: # (Explain the difference, give a reference to the function type definition.)
+
+<div class="alert alert-info">
+Note: There's a difference between a *Lua* function and a function type in the *meta model*. The *function type* represents a component in the meta model and is defined with a table.
+</div>
+
+<div class="alert alert-info">
+Note: Function types should not have a side effect (they shouldn't cause any changes to the game state), but they don't have to be pure (they don't need to produce the same output for the same input).
+</div>
 
 Example of a function type:
 
@@ -91,3 +104,26 @@ Example of a function type:
     }
 ```
 This function type takes a *unit* as *input* and produce a *number* as *output*. A special class of these function types are those that return *bool* as *output*, and they represent *conditions* in the GUI programming.
+
+## Data types
+
+Example of the *Person* data type:
+
+```lua
+    {
+        humanName = "Person",
+        name = "person",
+        input = {
+            {
+                name = "first_name",
+                humanName = "First name",
+                type = "string",
+            },
+            {
+                name = "last_name",
+                humanName = "Last name",
+                type = "string",
+            }
+        }
+    },
+```
