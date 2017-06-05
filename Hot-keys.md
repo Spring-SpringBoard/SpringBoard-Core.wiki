@@ -1,5 +1,3 @@
-# Hot keys
-
 ## General
 
 |Hotkey|Action|
