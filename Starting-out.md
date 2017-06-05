@@ -1,5 +1,3 @@
-# Starting out
-
 The first thing we need to do before starting out is configure the environment in which we will run Scenario Editor.
 An example on how to do it is given with SpringLobby, but it should be doable with most Spring lobbies.
 
