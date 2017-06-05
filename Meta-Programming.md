@@ -1,5 +1,3 @@
-# Meta Programming
-
 Meta programming consists of defining a meta model which is later used in GUI programming, and it provides a way of extending the Scenario Editor trigger functionality to suite a specfic game or scenario. This is done by creating meta model files that define custom action and function types. 
 
 A metal model file has the following format:
