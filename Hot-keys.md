@@ -11,18 +11,20 @@
 |Ctrl-Shift-S|Save as|
 |Ctrl-O|Open|
 |Ctrl-E|Export|
+|Ctrl-I|Import|
+|1-9|Enter into a current editor's edit mode|
+|Esc|Close dialog|
+|Enter|Confirm dialog|
 
-## Map mode
+## Map editing
 
 |Hotkey|Action|
 |---|---|
-|1|Increase mode|
-|2|Smooth mode|
-|3|Level mode|
-|4|Rectangle (crisp) increase mode|
-|Mouse1|Use tool (inc. terrain)|
-|Shift+Mouse1|Decrease terrain|
-|Ctrl+Mouse up|Increase size|
-|Ctrl+Mouse down|Decrease size|
-|Esc|Deselect tool|
-|Mouse2|Deselect tool|
+|Mouse1|Apply (e.g. increase terrain)|
+|Shift+Mouse1|Reverse apply (e.g. decrease terrain)|
+|Ctrl+Mouse up|Increase size of brush if present|
+|Ctrl+Mouse down|Decrease size of brush if present|
+|Alt+Mouse up|Rotate brush clockwise|
+|Alt+Mouse down|Rotate brush counterclockwise|
+|Esc|Exit current editing mode|
+|Mouse2|Exit the current editing mode|
